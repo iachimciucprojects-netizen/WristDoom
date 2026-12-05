@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- black disc with the amber ring shared by all the apps; a sage crosshair with an amber shot -->
+    <path android:fillColor="#FF000000" android:pathData="M24,0 A24,24 0 1 1 23.99,0 Z" />
+    <path android:strokeColor="#FFE8A54B" android:strokeWidth="3"
+        android:pathData="M24,3 A21,21 0 1 1 23.99,3 Z" />
+    <path android:strokeColor="#FF929C70" android:strokeWidth="2.4"
+        android:pathData="M24,13 A11,11 0 1 1 23.99,13 Z" />
+    <path android:strokeColor="#FF929C70" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:pathData="M24,9 L24,17 M24,31 L24,39 M9,24 L17,24 M31,24 L39,24" />
+    <path android:fillColor="#FFE8A54B" android:pathData="M21,24 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 Z" />
+</vector>
