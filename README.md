@@ -2,6 +2,8 @@
 
 **The classic open-source Doom engine on a round Wear OS watch.** The engine is [doomgeneric](https://github.com/ozkl/doomgeneric) built with the Android NDK; the game data is [Freedoom: Phase 1](https://freedoom.github.io), a free replacement for the original levels, art and sounds. Tilt the watch to walk, turn the crown to look around, tap to shoot.
 
+[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/WristDoom/releases/latest/download/WristDoom-0.1.0.apk) · [**Install**](#install) · [**Report an issue**](https://github.com/iachimciucprojects-netizen/WristDoom/issues/new)
+
 <p align="center">
   <img src="assets/screens.png" width="900" alt="Freedoom title screen, the first level, the automap and the menu on a TicWatch Pro 5">
 </p>
@@ -34,6 +36,16 @@ From the same family as [WristEyes](https://github.com/iachimciucprojects-netize
 - `sound.c` mixes Doom's 8-bit sound effects into a mono AAudio stream.
 - `MainActivity.kt` draws each 320×200 frame as a 4:3 picture whose corners touch the edge of the round screen, so nothing is cut off. It also reads the gravity sensor, the crown and the touch screen.
 - `freedoom1.wad` ships in the APK and is copied to the app's storage on first launch. Saves and settings stay there too.
+
+## Install
+
+**Easiest:** [download WristDoom-0.1.0.apk](https://github.com/iachimciucprojects-netizen/WristDoom/releases/latest/download/WristDoom-0.1.0.apk) (30 MB, most of it is the Freedoom game data), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run:
+
+```sh
+adb install -r WristDoom-0.1.0.apk
+```
+
+No computer? Install it from your phone with an app such as Wear Installer or Bugjaeger.
 
 ## Build
 
