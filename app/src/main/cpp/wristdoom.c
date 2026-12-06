@@ -391,3 +391,13 @@ Java_com_wristdoom_Engine_nativeCrown(JNIEnv *env, jclass cls, jfloat degrees, j
     }
     pthread_mutex_unlock(&lock);
 }
+
+// A raw Doom key press, for the adb remote control (e.g. KEY_PAUSE = 255).
+JNIEXPORT void JNICALL
+Java_com_wristdoom_Engine_nativeKey(JNIEnv *env, jclass cls, jint key)
+{
+    (void) env; (void) cls;
+    pthread_mutex_lock(&lock);
+    key_pulse((unsigned char) key);
+    pthread_mutex_unlock(&lock);
+}

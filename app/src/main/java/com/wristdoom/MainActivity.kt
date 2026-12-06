@@ -1,6 +1,10 @@
 package com.wristdoom
 
 import android.app.Activity
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
@@ -75,6 +79,27 @@ class MainActivity : Activity(), SurfaceHolder.Callback, SensorEventListener, En
 
         Engine.listener = this
         Engine.start(this)
+        // Remote control over adb for testing and recording: only the shell (which holds
+        // DUMP) can send it, e.g.
+        //   adb shell am broadcast -a com.wristdoom.REMOTE --es move 50,0 --ef turn 30 --ei g 3
+        registerReceiver(remote, IntentFilter(REMOTE), "android.permission.DUMP", null, RECEIVER_EXPORTED)
+    }
+
+    @Volatile private var remoteMove = false
+
+    private val remote = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            if (!Engine.started) return
+            i.getStringExtra("move")?.let { m ->
+                val parts = m.split(",").map { it.trim().toInt() }
+                remoteMove = parts.any { it != 0 }
+                Engine.nativeSetMove(parts[0].coerceIn(-50, 50), parts.getOrElse(1) { 0 }.coerceIn(-40, 40))
+            }
+            if (i.hasExtra("turn")) Engine.nativeCrown(i.getFloatExtra("turn", 0f), 0f)
+            if (i.hasExtra("menu")) Engine.nativeCrown(0f, i.getIntExtra("menu", 0).toFloat())
+            if (i.hasExtra("g")) Engine.nativeGesture(i.getIntExtra("g", 0))
+            if (i.hasExtra("key")) Engine.nativeKey(i.getIntExtra("key", 0))
+        }
     }
 
     override fun onResume() {
@@ -94,6 +119,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, SensorEventListener, En
 
     override fun onDestroy() {
         super.onDestroy()
+        unregisterReceiver(remote)
         if (Engine.listener === this) Engine.listener = null
     }
 
@@ -162,7 +188,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, SensorEventListener, En
     // ------------------------------------------------------------------ tilt
 
     override fun onSensorChanged(e: SensorEvent) {
-        if (!Engine.started) return
+        if (!Engine.started || remoteMove) return
         val x = e.values[0]
         val y = e.values[1]
         if (calibrate) {
@@ -285,6 +311,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback, SensorEventListener, En
     private fun dist(dx: Float, dy: Float) = sqrt(dx * dx + dy * dy)
 
     companion object {
+        private const val REMOTE = "com.wristdoom.REMOTE"
         private const val FIRE_DELAY_MS = 70L
         private const val DOUBLE_TAP_MS = 280L
         private const val TURN_DEGREES_PER_UNIT = 150f

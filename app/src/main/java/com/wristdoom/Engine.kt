@@ -98,5 +98,6 @@ object Engine {
     @JvmStatic private external fun nativePause(paused: Boolean)
     @JvmStatic external fun nativeSetMove(forward: Int, side: Int)
     @JvmStatic external fun nativeGesture(gesture: Int)
+    @JvmStatic external fun nativeKey(key: Int)
     @JvmStatic external fun nativeCrown(degrees: Float, menuSteps: Float)
 }
